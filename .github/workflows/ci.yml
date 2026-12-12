@@ -19,4 +19,21 @@ jobs:
         with:
           packages: 'platform-tools'
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - run: ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+      - name: Build, lint and test (retry Maven rate limits)
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3 4; do
+            if ./gradlew --no-daemon --max-workers=2 :app:lintDebug :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if (( attempt == 4 )) || ! grep -Ei 'status code 429|HTTP[^[:alnum:]]*429|429 Too Many Requests' "$log" >/dev/null; then
+              echo "::error::Gradle failed; no further rate-limit retries"
+              exit 1
+            fi
+            delay=$((30 * 2 ** (attempt - 1)))
+            echo "::warning::Dependency download rate-limited; retrying after ${delay}s (attempt $attempt of 4)"
+            sleep "$delay"
+          done
