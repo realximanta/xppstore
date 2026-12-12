@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Daymark",
+    "repository": "realximanta/daymark",
+    "packageId": "com.ximanta.opendiary",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/daymark/releases"
+  },
+  {
+    "name": "FamPay AutoPay",
+    "repository": "realximanta/fampay-autopay",
+    "packageId": "com.ximanta.autopay",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/fampay-autopay/releases"
+  },
+  {
+    "name": "GitFetcher",
+    "repository": "realximanta/ximanta-gitfetcher",
+    "packageId": "com.ximanta.gitfetcher",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/ximanta-gitfetcher/releases"
+  },
+  {
+    "name": "Vivo WireLink",
+    "repository": "realximanta/vivo-wirelink",
+    "packageId": "com.vivo.wirelink",
+    "assetContains": "keeper",
+    "releasesUrl": "https://github.com/realximanta/vivo-wirelink/releases"
+  },
+  {
+    "name": "Vivo WireLink Admin",
+    "repository": "realximanta/vivo-wirelink",
+    "packageId": "com.vivo.wirelink.admin",
+    "assetContains": "admin",
+    "releasesUrl": "https://github.com/realximanta/vivo-wirelink/releases"
+  },
+  {
+    "name": "Daybell",
+    "repository": "realximanta/daybell",
+    "packageId": "xyz.ximanta.daybell",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/daybell/releases"
+  },
+  {
+    "name": "PDF Helper",
+    "repository": "realximanta/PDF-helper",
+    "packageId": "xyz.ximanta.pdfhelper",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/PDF-helper/releases"
+  },
+  {
+    "name": "Pluck",
+    "repository": "realximanta/Pluck",
+    "packageId": "xyz.ximanta.pluck",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/Pluck/releases"
+  },
+  {
+    "name": "JDSG College",
+    "repository": "realximanta/jdsg-college",
+    "packageId": "in.edu.jdsgcollege.bokakhat",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/jdsg-college/releases"
+  },
+  {
+    "name": "ReelVault",
+    "repository": "realximanta/reelvault",
+    "packageId": "com.ximanta.reelvault",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/reelvault/releases"
+  },
+  {
+    "name": "Xurify",
+    "repository": "realximanta/xurify",
+    "packageId": "com.xurify.music",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/xurify/releases"
+  },
+  {
+    "name": "Origin Guard",
+    "repository": "realximanta/origin-guard",
+    "packageId": "com.ximanta.originguard",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/origin-guard/releases"
+  },
+  {
+    "name": "RelayX",
+    "repository": "realximanta/relayx",
+    "packageId": "com.relayx.app",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/relayx/releases"
+  },
+  {
+    "name": "XppStore",
+    "repository": "realximanta/xppstore",
+    "packageId": "xyz.ximanta.xppstore",
+    "assetContains": "",
+    "releasesUrl": "https://github.com/realximanta/xppstore/releases"
+  }
+]
