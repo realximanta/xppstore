@@ -14,6 +14,7 @@ import android.view.*;
 import android.view.animation.OvershootInterpolator;
 import android.widget.*;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.core.view.GravityCompat;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
@@ -125,8 +126,8 @@ public class MainActivity extends Activity {
         for(int i=0;i<tabs.length;i++){final int index=i;tabs[i]=button(NAV[i],()->selectTab(index));tabs[i].setTextSize(13);weight(dock,tabs[i]);}
         LinearLayout.LayoutParams dockParams=new LinearLayout.LayoutParams(-1,-2);dockParams.setMargins(dp(5),dp(3),dp(5),dp(4));root.addView(dock,dockParams);
         drawerPanel=vertical();drawerPanel.setPadding(dp(18),dp(24),dp(18),dp(18));drawerPanel.setBackground(shape(CARD,24));
-        DrawerLayout.LayoutParams dl=new DrawerLayout.LayoutParams(Math.min(dp(310),getResources().getDisplayMetrics().widthPixels-dp(48)),-1,Gravity.START);
-        drawer.addView(drawerPanel,dl);drawer.setScrimColor(0xa0000000);drawer.setDrawerTitle(Gravity.START,"Navigation");
+        DrawerLayout.LayoutParams dl=new DrawerLayout.LayoutParams(Math.min(dp(310),getResources().getDisplayMetrics().widthPixels-dp(48)),-1,GravityCompat.START);
+        drawer.addView(drawerPanel,dl);drawer.setScrimColor(0xa0000000);drawer.setDrawerTitle(GravityCompat.START,"Navigation");
         ImageView icon=new ImageView(this);icon.setImageResource(R.drawable.ic_store);drawerPanel.addView(icon,new LinearLayout.LayoutParams(dp(64),dp(64)));
         space(drawerPanel,10);drawerPanel.addView(bold("XppStore",30,TEXT));drawerPanel.addView(text("Your release library",14,MUTED));space(drawerPanel,24);
         for(int i=0;i<NAV.length;i++){final int index=i;full(drawerPanel,button(NAV[i],()->{drawer.closeDrawer(drawerPanel);selectTab(index);}));space(drawerPanel,6);}
