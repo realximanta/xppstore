@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing published release tag (vMAJOR.MINOR.PATCH)
+        description: Existing release tag (e.g. v0.1.0-dev or v1.0.0)
         required: true
         type: string
 permissions:
@@ -22,11 +22,34 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]
+          pattern='^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)(-(dev|alpha|beta|rc)(\.(0|[1-9][0-9]?))?)?$'
+          if [[ ! "$RELEASE_TAG" =~ $pattern ]]; then
+            echo "::error::Expected vMAJOR.MINOR.PATCH or -dev/-alpha/-beta/-rc with optional .0 to .99; major 0-999, minor/patch 0-99"
+            exit 1
+          fi
           major="${BASH_REMATCH[1]}"; minor="${BASH_REMATCH[2]}"; patch="${BASH_REMATCH[3]}"
-          code=$((major*1000000+minor*1000+patch))
-          (( code > 0 && code <= 2100000000 ))
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets --jq 'if .isDraft then error("Publish release first") elif any(.assets[]; .name | endswith(".apk")) then error("APK already exists; use a new tag") else true end'
+          stage="${BASH_REMATCH[5]:-stable}"; sequence="${BASH_REMATCH[7]:-0}"
+          case "$stage" in
+            dev) rank=1 ;;
+            alpha) rank=101 ;;
+            beta) rank=201 ;;
+            rc) rank=301 ;;
+            stable) rank=499 ;;
+          esac
+          code=$(((major*10000+minor*100+patch)*500+rank+sequence))
+          if (( code <= 0 || code > 2100000000 )); then
+            echo "::error::Version code exceeds Android range"
+            exit 1
+          fi
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets > "$RUNNER_TEMP/release.json"; then
+            echo "::error::Create and publish the requested release first"
+            exit 1
+          fi
+          if ! jq -e '(.isDraft | not) and (any(.assets[]; .name | endswith(".apk")) | not)' "$RUNNER_TEMP/release.json" >/dev/null; then
+            echo "::error::Release must be published and must not already contain an APK"
+            exit 1
+          fi
+          echo "Validated $RELEASE_TAG (versionCode $code)"
           echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
           echo "VERSION_NAME=${RELEASE_TAG#v}" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
@@ -38,9 +61,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - run: ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest
+      - run: ./gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Build signed APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
