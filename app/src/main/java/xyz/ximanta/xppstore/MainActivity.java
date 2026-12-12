@@ -97,7 +97,7 @@ public class MainActivity extends Activity {
     }
     void versions(Store.App a,List<Store.Release> history){
         String[] labels=history.stream().map(r->r.tag()+(r.preview()?" • prerelease":"")).toArray(String[]::new);
-        new AlertDialog.Builder(this).setTitle(a.name()+" • versions").setItems(labels,(d,i)->chooseAsset(a,history.get(i))).setNegativeButton("Close",null).show();
+        new AlertDialog.Builder(this).setTitle(a.name()+" • versions").setItems(labels,(d,i)->{Store.Release release=history.get(i);new AlertDialog.Builder(this).setTitle(a.name()+" • "+release.tag()).setMessage(release.notes().trim().isEmpty()?"No release notes.":release.notes()).setPositiveButton("Choose APK",(dialog,which)->chooseAsset(a,release)).setNegativeButton("Back",(dialog,which)->versions(a,history)).show();}).setNegativeButton("Close",null).show();
     }
     void chooseAsset(Store.App a,Store.Release r){
         String[] labels=r.assets().stream().map(x->x.name()+" • "+String.format(Locale.ROOT,"%.1f MB",x.size()/1048576.0)).toArray(String[]::new);

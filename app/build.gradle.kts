@@ -4,7 +4,7 @@ android {
     compileSdk = 35
     defaultConfig {
         applicationId = "xyz.ximanta.xppstore"
-        minSdk = 26
+        minSdk = 30
         targetSdk = 35
         versionCode = providers.environmentVariable("VERSION_CODE").orNull?.toInt() ?: 1
         versionName = providers.environmentVariable("VERSION_NAME").orNull ?: "0.1.0-dev"

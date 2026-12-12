@@ -1,6 +1,6 @@
 # XppStore
 
-A small Android application store for public Android projects under realximanta. No Firebase, login, token, advertising, analytics, or backend. Android 8+ (API 26), target API 35. Java 17, Android framework UI, WorkManager, Gradle 8.13.
+A small Android application store for public Android projects under realximanta. No Firebase, login, token, advertising, analytics, or backend. Android 11+ (API 30), target API 35. Java 17, Android framework UI, WorkManager, Gradle 8.13.
 
 ## Features
 
